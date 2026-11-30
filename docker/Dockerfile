@@ -6,13 +6,13 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends -qq \
     && rm -rf /var/lib/apt/lists/*
 
 RUN python3 -m venv /opt/venv
-COPY app/requirements.txt /opt/app/requirements.txt
+COPY docker/app/requirements.txt /opt/app/requirements.txt
 RUN /opt/venv/bin/pip install -q --no-cache-dir --retries 10 --timeout 120 \
         -r /opt/app/requirements.txt
 
-COPY app/ /opt/app/
-COPY supervisord.conf /etc/supervisor/conf.d/ctf.conf
-COPY entrypoint.sh /opt/entrypoint.sh
+COPY docker/app/ /opt/app/
+COPY docker/supervisord.conf /etc/supervisor/conf.d/ctf.conf
+COPY docker/entrypoint.sh /opt/entrypoint.sh
 RUN chmod +x /opt/entrypoint.sh
 
 EXPOSE 5000 22
