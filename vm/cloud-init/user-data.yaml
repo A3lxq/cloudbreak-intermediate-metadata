@@ -1,0 +1,40 @@
+#cloud-config
+# First-boot configuration for the "cloudbreak-intermediate-metadata"
+# CTF VM (Cloudbreak Pipeline series). Native build -- no Docker,
+# matching the Dockerfile's own package list exactly (the Flask app
+# itself installs into a venv via pip, same as the Docker build). This
+# file only establishes accounts, packages, and SSH policy; vm/scripts/
+# remote-provision.sh (run over SSH) deploys the actual challenge.
+
+hostname: cb-intermediate-metadata
+manage_etc_hosts: true
+
+users:
+  - name: ctfbuilder
+    gecos: "CTF build/maintenance account (instructor-only, key-based)"
+    groups: [sudo]
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGKKantJVyjZjwQS5hxIDY2W8/g0efpTYIQQLtukCmN4 ctf-instructor-build-key"
+
+chpasswd:
+  expire: false
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: true
+package_upgrade: false
+packages:
+  - python3
+  - python3-venv
+  - python3-pip
+  - openssh-server
+  - sudo
+  - nmap
+  - iproute2
+
+runcmd:
+  - [bash, -c, "echo 'cloud-init base config applied' > /var/log/ctf-cloudinit.log"]
