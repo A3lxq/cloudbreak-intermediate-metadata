@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Vendor Invoice Portal{% endblock %}
+{% block content %}
+  <h1>Vendor Invoice Portal</h1>
+  <p class="meta">Preview a vendor's hosted invoice before it's attached to a shipment record.</p>
+  <div class="card">
+    <p>See the <a href="{{ url_for('docs') }}">API docs</a> or the
+    <a href="{{ url_for('changelog') }}">changelog</a>.</p>
+  </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Changelog{% endblock %}
+{% block content %}
+  <h1>Deploy notes</h1>
+  <div class="card">
+    <table class="ops-table">
+      <tr><th>Date</th><th>Change</th></tr>
+      <tr>
+        <td>2026-10-14</td>
+        <td>Rolled the preview fetcher out to prod.
+          <!-- {{ flag2 }} -->
+          <!-- Reminder to self: our outbound firewall rule still lets this
+               container reach 169.254.169.254 on :80. IT ticket #4417 to
+               have that closed off has been open for two months. Don't
+               let the preview fetcher anywhere near it until that lands. -->
+        </td>
+      </tr>
+      <tr>
+        <td>2026-10-21</td>
+        <td>Bumped the invoice-renderer timeout to 25s &mdash; some vendors' hosting is painfully slow.</td>
+      </tr>
+    </table>
+  </div>
+{% endblock %}

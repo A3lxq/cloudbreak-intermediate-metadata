@@ -9,7 +9,7 @@ API, not cloud credentials).
 """
 import os
 import requests
-from flask import Flask, request, Response
+from flask import Flask, request, Response, render_template
 
 from generate_flags import flag_for
 
@@ -24,30 +24,14 @@ def flag(n):
 
 @app.route("/")
 def index():
-    return """<!DOCTYPE html><html><head><title>Nimbus Freight -- Vendor Portal</title></head>
-    <body>
-    <h1>Nimbus Freight Logistics -- Vendor Invoice Portal</h1>
-    <p>Preview a vendor's hosted invoice before it's attached to a shipment
-    record. See <a href="/docs">API docs</a> or the
-    <a href="/changelog">changelog</a>.</p>
-    </body></html>"""
+    return render_template("index.html")
 
 
 @app.route("/docs")
 def docs():
     # flag1: left in a comment by whoever wrote this page, same as every
     # other "temporary" internal docs page nobody ever cleans up.
-    return f"""<!DOCTYPE html><html><head><title>Vendor Portal API Docs</title></head>
-    <body>
-    <!-- {flag(1)} -->
-    <h1>Vendor Portal API (internal)</h1>
-    <ul>
-      <li><code>GET /fetch?url=...</code> -- server-side fetch of a vendor-hosted
-      invoice URL, so the preview renders without the vendor's own CORS
-      policy getting in the way</li>
-      <li><code>GET /changelog</code> -- recent deploy notes</li>
-    </ul>
-    </body></html>"""
+    return render_template("docs.html", flag1=flag(1))
 
 
 @app.route("/changelog")
@@ -55,20 +39,7 @@ def changelog():
     # flag2: an ops aside, left in by whoever wrote this changelog entry,
     # that also doubles as the hint toward where this box's real target
     # is -- the instance metadata service at 169.254.169.254.
-    return f"""<!DOCTYPE html><html><head><title>Changelog</title></head>
-    <body>
-    <h1>Deploy notes</h1>
-    <ul>
-      <li>2026-10-14: Rolled the preview fetcher out to prod.</li>
-      <!-- {flag(2)} -->
-      <!-- Reminder to self: our outbound firewall rule still lets this
-           container reach 169.254.169.254 on :80. IT ticket #4417 to
-           have that closed off has been open for two months. Don't
-           let the preview fetcher anywhere near it until that lands. -->
-      <li>2026-10-21: Bumped the invoice-renderer timeout to 25s --
-      some vendors' hosting is painfully slow.</li>
-    </ul>
-    </body></html>"""
+    return render_template("changelog.html", flag2=flag(2))
 
 
 @app.route("/fetch")
