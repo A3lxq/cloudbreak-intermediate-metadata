@@ -30,6 +30,9 @@ scp -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFi
   ../docker/app/app.py ../docker/app/imds.py ../docker/app/internal_health.py \
   ../docker/app/secretsmgr.py ../flags/generate_flags.py ../docker/app/requirements.txt \
   "$HOST:/tmp/app/"
+scp -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null -r \
+  ../docker/app/templates ../docker/app/static \
+  "$HOST:/tmp/app/"
 scp -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null \
   scripts/remote-provision.sh "$HOST:/tmp/"
 
