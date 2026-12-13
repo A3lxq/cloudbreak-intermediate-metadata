@@ -16,6 +16,10 @@ Manager that those stolen credentials unlock, recovering an SSH
 password. SSH foothold, then a sudo/GTFOBins (`nmap`) privilege
 escalation to root. 10 real flags, no decoys.
 
+> "Somebody built a feature. Nobody asked what it could reach." —
+> Dana Okafor's note on Ticket 3; see [`STORY.md`](STORY.md) for the
+> full case file.
+
 ## Running it
 
 This box is built and provisioned per-team by
@@ -38,3 +42,7 @@ Note the required `--cap-add NET_ADMIN` -- the fake metadata service
 needs it to bind `169.254.169.254` on the container's own loopback
 interface, the same way a real cloud instance already has it
 configured.
+
+## More
+
+- [`STORY.md`](STORY.md) — the in-universe case file
